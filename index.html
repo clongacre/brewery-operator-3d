@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brewery Operator 3D</title>
+  <link rel="stylesheet" href="brewery.css">
+</head>
+<body>
+  <canvas id="breweryCanvas" aria-label="Brewery production site"></canvas>
+  <div id="menu" class="overlay">
+    <div class="menu-card">
+      <div class="eyebrow">BREWERY OPERATIONS</div>
+      <h1>Brewery Operator 3D</h1>
+      <p>Build the process train, manage quality, and deliver consistent beer.</p>
+      <div class="menu-options">
+        <button id="campaign" class="mode-card primary"><span>Campaign</span><strong>From launch batch to national expansion</strong><small>Six waves, tighter targets and more demanding brews.</small></button>
+        <button id="sandbox" class="mode-card"><span>Sandbox</span><strong>Every unit, every recipe</strong><small>Free building and adjustable production conditions.</small></button>
+      </div>
+      <button id="tutorial" class="text-button">Play a guided first batch</button>
+    </div>
+  </div>
+  <div id="briefing" class="overlay hidden">
+    <div class="briefing-card">
+      <div class="eyebrow" id="briefEyebrow">WAVE 1</div>
+      <h2 id="briefTitle">Launch Batch</h2>
+      <p id="briefText"></p>
+      <div id="briefTargets" class="targets"></div>
+      <button id="startBuild" class="go-button">Start building</button>
+    </div>
+  </div>
+  <header id="topbar" class="panel hidden">
+    <div><small>Budget</small><strong id="budget">$1.8M</strong></div>
+    <div><small>Batch</small><strong id="batch">Pale Ale</strong></div>
+    <div><small>Time</small><strong id="time">0:00</strong></div>
+    <div><small>Stage</small><strong id="stage">Planning</strong></div>
+  </header>
+  <section id="quality" class="panel hidden">
+    <div><small>Gravity</small><strong id="gravity">1.050</strong></div>
+    <div><small>Alcohol</small><strong id="alcohol">5.2%</strong></div>
+    <div><small>pH</small><strong id="ph">5.4</strong></div>
+    <div><small>QA score</small><strong id="qa">--</strong></div>
+  </section>
+  <aside id="controls" class="panel hidden">
+    <div class="controls-head"><strong id="recipeName">Pale Ale</strong><button id="pause">Pause</button></div>
+    <label>Production flow<input id="flow" type="range" min="25" max="100" value="50"><span id="flowValue">50 hL/day</span></label>
+    <label>Yeast health<input id="yeast" type="range" min="40" max="100" value="90"><span id="yeastValue">90%</span></label>
+  </aside>
+  <nav id="tray" class="panel hidden"></nav>
+  <button id="runWave" class="run-button hidden">Run batch</button>
+  <div id="toast" class="toast hidden"></div>
+  <script src="brewery.js"></script>
+</body>
+</html>
